@@ -6,3 +6,5 @@ LOCALE_DEFAULT='ru_RU.UTF-8'
 TARGET_HOSTNAME='mafe-p1'
 
 ENABLE_SSH=1
+
+STAGE_LIST="stage0 stage1 stage2"
