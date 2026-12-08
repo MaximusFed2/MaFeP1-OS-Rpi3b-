@@ -6,17 +6,37 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 180
 
     steps:
-      - name: Checkout repository
+      - name: Checkout MaFe OS
         uses: actions/checkout@v4
 
-      - name: Clone pi-gen
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet
+          sudo rm -rf /usr/local/lib/android
+          sudo rm -rf /opt/ghc
+          df -h /
+
+      - name: Download pi-gen
         run: |
           git clone --depth 1 --branch arm64 \
             https://github.com/RPi-Distro/pi-gen.git pi-gen
 
-      - name: Check pi-gen
+      - name: Configure pi-gen
         run: |
-          ls -la pi-gen
-          echo "pi-gen downloaded successfully"
+          cp config pi-gen/config
+
+      - name: Build MaFe OS
+        working-directory: pi-gen
+        run: |
+          sudo ./build-docker.sh
+
+      - name: Upload image
+        uses: actions/upload-artifact@v4
+        with:
+          name: MaFeOS-Image
+          path: pi-gen/deploy/*
+          if-no-files-found: error
+          retention-days: 7
