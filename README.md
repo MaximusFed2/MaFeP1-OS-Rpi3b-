@@ -1,48 +1,20 @@
-# MaFe OS
+# MaFe OS Shell — Preview 0.1
 
-**MaFeP1** — переносная игровая система на базе Raspberry Pi 3B+.
+This is the first visual prototype of the MaFe OS Shell for Raspberry Pi 3B+.
 
-Этот репозиторий предназначен для самостоятельной загрузочной ОС для Raspberry Pi 3B+ (ARM64, 1 ГБ RAM). Цель — запускать собственную оболочку MaFe OS непосредственно после загрузки, без стандартного рабочего стола Raspberry Pi OS.
+## Stack
+- C++17
+- Qt 6 Quick / QML
+- Fullscreen interface, designed around 800x480
 
-> Текущий статус: этап проектирования и подготовки базовой структуры. Загрузочный образ `.img` ещё не собран и не протестирован на устройстве.
+## Build on a Debian/Ubuntu development system
+Install Qt 6 development packages and CMake, then:
 
-## Целевая платформа
+```bash
+cmake -S . -B build
+cmake --build build -j2
+./build/mafeos-shell
+```
 
-- Raspberry Pi 3B+
-- Broadcom BCM2837B0, Cortex-A53, ARM64
-- 1 ГБ оперативной памяти
-- 7-дюймовый сенсорный экран 800×480
-- HDMI-дисплей
-- USB-контроллер MaFeP1_GC и другие USB/Bluetooth-устройства
-
-## Основная идея
-
-MaFe OS — отдельная минимальная Linux-система с оболочкой MaFe OS Shell. Интерфейс должен быть рассчитан на сенсорное управление и геймпад, а системные службы — на ограниченные ресурсы Raspberry Pi 3B+.
-
-## Главное меню
-
-- **Games** — 7 последних игр и переход в библиотеку.
-- **Friends** — избранные и находящиеся онлайн друзья, полный раздел друзей.
-- **Other** — музыка, MaFe Online и веб-браузер.
-
-Меню B.Home: Main, Library, Friends, Music, Account, Settings, Linux Desktop, Turn off.
-
-## Технологии (план)
-
-- Debian ARM64 как базовая система.
-- Qt 6 / Qt Quick (QML) и C++ для оболочки.
-- Отдельные службы управления играми, устройствами, хранилищем и системой.
-- Сборка загрузочного образа в облачной CI-среде; тяжёлую сборку не выполнять на самой Pi 3B+.
-
-## Документы
-
-- [UX_SPEC.md](docs/UX_SPEC.md) — меню, экраны, настройки и управление.
-- [ARCHITECTURE.md](docs/ARCHITECTURE.md) — техническая архитектура и ограничения.
-- [ROADMAP.md](docs/ROADMAP.md) — этапы разработки.
-
-## Важные ограничения
-
-- Совместимость Steam на Raspberry Pi 3B+ не гарантируется.
-- Запуск Windows-игр через Wine/Box64 зависит от конкретной игры и производительности.
-- Переключение между оболочкой и полноценным Linux Desktop без перезагрузки требует отдельной реализации и тестирования.
-- При 1 ГБ RAM оболочка должна освобождать ресурсы; простая приостановка процесса не освобождает занятую им память.
+This is a UI prototype only. It does not yet launch games, connect to MaFe Online,
+manage Bluetooth/controllers, or integrate with the boot process.
