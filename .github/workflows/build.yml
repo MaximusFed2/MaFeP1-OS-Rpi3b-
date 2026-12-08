@@ -1,1 +1,22 @@
+name: Build MaFe OS
 
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Clone pi-gen
+        run: |
+          git clone --depth 1 --branch arm64 \
+            https://github.com/RPi-Distro/pi-gen.git pi-gen
+
+      - name: Check pi-gen
+        run: |
+          ls -la pi-gen
+          echo "pi-gen downloaded successfully"
