@@ -1,0 +1,19 @@
+# Build output
+/build/
+/out/
+/*.img
+/*.img.xz
+/*.zip
+
+# Qt / CMake
+/CMakeFiles/
+/CMakeCache.txt
+/cmake-build-*/
+/*.user
+/.qmake.stash
+
+# Logs and temporary files
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
