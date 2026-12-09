@@ -1,0 +1,53 @@
+name: Build MaFe OS Graphical
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - name: Checkout MaFe OS
+        uses: actions/checkout@v4
+
+      - name: Check graphical package
+        run: |
+          test -f mafe-graphical-stage.zip
+          unzip -t mafe-graphical-stage.zip
+
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet
+          sudo rm -rf /usr/local/lib/android
+          sudo rm -rf /opt/ghc
+          df -h /
+
+      - name: Download pi-gen
+        run: |
+          git clone --depth 1 --branch arm64 \
+            https://github.com/RPi-Distro/pi-gen.git pi-gen
+
+      - name: Configure pi-gen and add MaFe stage
+        run: |
+          cp config pi-gen/config
+          unzip -q mafe-graphical-stage.zip -d pi-gen
+          echo 'STAGE_LIST="stage0 stage1 stage2 stage-mafe"' >> pi-gen/config
+          touch pi-gen/stage2/SKIP_IMAGES
+          chmod +x pi-gen/stage-mafe/prerun.sh
+          chmod +x pi-gen/stage-mafe/01-mafe-shell/00-run.sh
+          test -f pi-gen/stage-mafe/EXPORT_IMAGE
+          test -f pi-gen/stage-mafe/01-mafe-shell/00-packages
+
+      - name: Build MaFe OS Graphical
+        working-directory: pi-gen
+        run: |
+          sudo ./build-docker.sh
+
+      - name: Upload graphical image
+        uses: actions/upload-artifact@v4
+        with:
+          name: MaFeOS-Graphical-Image
+          path: pi-gen/deploy/*
+          if-no-files-found: error
+          retention-days: 7
