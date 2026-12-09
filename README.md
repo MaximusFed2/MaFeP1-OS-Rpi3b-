@@ -1,20 +1,30 @@
-# MaFe OS Shell — Preview 0.1
+# MaFe OS Graphical Shell v0.3 — Raspberry Pi 3B+
 
-This is the first visual prototype of the MaFe OS Shell for Raspberry Pi 3B+.
+**СДЕЛАНО ИСКУСТВЕННЫМ ИНТЕЛЕКТОМ**
 
-## Stack
-- C++17
-- Qt 6 Quick / QML
-- Fullscreen interface, designed around 800x480
+## Что изменено относительно v0.2
 
-## Build on a Debian/Ubuntu development system
-Install Qt 6 development packages and CMake, then:
+- Интерфейс возвращён к структуре исходных рисунков: компактная панель приложений слева, список Games / Friends / Other рядом и выбранный раздел в основной области справа.
+- Сохранены отдельные разделы Library, Friends, Music, MaFe Online, Web Browser, Settings и меню B.Home.
+- Экран рассчитан на разрешение 800×480 и управление касанием.
+- Добавлена экранная клавиатура Onboard: она вызывается при фокусе полей ввода.
+- Система настроена на загрузку в графический режим: LightDM запускается автоматически, текстовый getty на tty1 отключается. USB-клавиатура не должна требоваться для входа в графическую оболочку.
 
-```bash
-cmake -S . -B build
-cmake --build build -j2
-./build/mafeos-shell
-```
+## Как установить и собрать образ
 
-This is a UI prototype only. It does not yet launch games, connect to MaFe Online,
-manage Bluetooth/controllers, or integrate with the boot process.
+1. Открой репозиторий [MaximusFed2/MaFeP1-OS-Rpi3b-](https://github.com/MaximusFed2/MaFeP1-OS-Rpi3b-).
+2. Замени файл `mafe-graphical-stage.zip` в корне репозитория этим архивом. Загруженный файл должен называться именно `mafe-graphical-stage.zip`.
+3. Открой **Actions → Build MaFe OS Graphical → Run workflow**.
+4. После успешной сборки скачай артефакт `MaFeOS-Graphical-Image`.
+5. Запиши образ на **вторую** microSD-карту и проверь загрузку на Raspberry Pi. Первую карту с рабочей Raspberry Pi OS не трогай.
+
+## Текущий статус и ограничения
+
+Это исходники графической оболочки для следующей сборки. Версия ещё **не собрана GitHub Actions и не проверена на физической Raspberry Pi**.
+
+- Работа экранной клавиатуры зависит от того, распознаёт ли Xorg сенсорный ввод.
+- Мастер настройки и экраны игр, друзей и музыки пока являются интерфейсным макетом.
+- Подключение Wi-Fi, создание Linux-аккаунта, вход в MaFe Online и запуск игр ещё не интегрированы.
+- Кнопки **Linux Desktop** и **Turn off** в меню B.Home пока не выполняют системные действия.
+
+Если после загрузки не появляется графический интерфейс, не форматируй первую SD-карту. Сохрани вторую карту и приложи фотографию экрана и результат сборки в GitHub Actions.
